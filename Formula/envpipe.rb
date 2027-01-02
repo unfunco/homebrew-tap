@@ -5,25 +5,25 @@ class Envpipe < Formula
 
   on_macos do
     on_intel do
-      url "https://github.com/unfunco/envpipe/releases/download/v0.2.0/envpipe_darwin_amd64.tar.gz"
-      sha256 "a833738caaa8d06052f4fda6d61a4abfd648190aaa45f1bdbe5428d9baf2f8a6"
+      url "https://github.com/unfunco/envpipe/releases/download/v0.3.0/envpipe_darwin_amd64.tar.gz"
+      sha256 "9738964dd54a4cf0d9f1736ec83c77eccfa922b6979459a2c35c159e52b2cbed"
     end
 
     on_arm do
-      url "https://github.com/unfunco/envpipe/releases/download/v0.2.0/envpipe_darwin_arm64.tar.gz"
-      sha256 "04f323c8482118459447a717453d2397b6ead47bb99cedac2974e5dcdeb798e8"
+      url "https://github.com/unfunco/envpipe/releases/download/v0.3.0/envpipe_darwin_arm64.tar.gz"
+      sha256 "62b807316c453b4f6e4c5301abc59effb0b53b658ea013324c107d1d3bb05e92"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/unfunco/envpipe/releases/download/v0.2.0/envpipe_linux_amd64.tar.gz"
-      sha256 "4747d2bc6f8f940c187c8988e021ef8bd5eec784e23ea1c828c3ea2b8a8f398f"
+      url "https://github.com/unfunco/envpipe/releases/download/v0.3.0/envpipe_linux_amd64.tar.gz"
+      sha256 "86b06e55533a2257903e1dc449d53f14a08295b0cdb047dabded6faf5859d702"
     end
 
     on_arm do
-      url "https://github.com/unfunco/envpipe/releases/download/v0.2.0/envpipe_linux_arm64.tar.gz"
-      sha256 "3d1ccc580c1b46569e8a7202ce3183ad11eb7fdb26aa3df1cd0750b594c48e1d"
+      url "https://github.com/unfunco/envpipe/releases/download/v0.3.0/envpipe_linux_arm64.tar.gz"
+      sha256 "7c1c48195fc2ed29a07650a06ab394a1558eff54dd36b6a50afb8938e316bf41"
     end
   end
 
@@ -33,8 +33,8 @@ class Envpipe < Formula
 
   test do
     ENV["ENVPIPE_TEST"] = "Homebrew"
-    input = "Hello ${ENVPIPE_TEST}!\n${ENVPIPE_TEST|uppercase}\n$${ENVPIPE_TEST}\n"
+    input = "Hello ${ENVPIPE_TEST}!\n${ENVPIPE_TEST|upper}\n$${ENVPIPE_TEST}\n"
     expected = "Hello Homebrew!\nHOMEBREW\n${ENVPIPE_TEST}\n"
-    assert_equal expected, pipe_output("#{bin}/envpipe", input, 0)
+    assert_equal expected, pipe_output(bin/"envpipe", input, 0)
   end
 end
